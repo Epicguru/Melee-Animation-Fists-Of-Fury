@@ -1,0 +1,47 @@
+﻿﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>AM.FoF</RootNamespace>
+  </PropertyGroup>
+
+  <!-- References -->
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Lib.Harmony" Version="2.4.3">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="PolySharp" Version="1.16.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimworldRefVersion)" />
+
+    <!-- Ungodly hack to access rimworld private properties & methods -->
+    <Publicize Include="Assembly-CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0ColourPicker">
+      <HintPath>refs\0ColourPicker.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Project reference to base mod -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\Melee-Animation\Source\1.7\AnimationMod\AnimationMod.csproj">
+      <PrivateAssets>all</PrivateAssets>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </ProjectReference>
+  </ItemGroup>
+
+  <!-- Output -->
+  <PropertyGroup>
+    <OutputPath>..\..\..\$(RimworldVersion)\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+</Project>

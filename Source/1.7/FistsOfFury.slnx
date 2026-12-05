@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/MeleeAnimationBaseMod/">
+    <Project Path="../Melee-Animation/Source/1.7/AMRetextureSupport/AMRetextureSupport.csproj" />
+    <Project Path="../Melee-Animation/Source/1.7/AnimationMod/AnimationMod.csproj" />
+    <Project Path="../Melee-Animation/Source/1.7/ModRequestAPI.Models/ModRequestAPI.Models.csproj" />
+    <Project Path="../Melee-Animation/Source/1.7/ModRequestAPI/ModRequestAPI.csproj" />
+  </Folder>
+  <Project Path="FistsOfFury/FistsOfFury.csproj" />
+</Solution>
