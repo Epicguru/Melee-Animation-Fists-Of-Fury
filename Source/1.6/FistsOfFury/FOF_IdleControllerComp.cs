@@ -191,7 +191,7 @@ public sealed class FOF_IdleControllerComp : IdleControllerComp
     {
         base.AddBodyDrawOffset(ref pawnDrawArgs);
         
-        if (!isInFistMode)
+        if (!isInFistMode || Core.Settings.FightingBodyMotionScale <= 0f)
             return;
         
         // Get the body part.
@@ -206,7 +206,7 @@ public sealed class FOF_IdleControllerComp : IdleControllerComp
             return;
 
         ref readonly var bodySnapshot = ref CurrentAnimation.GetSnapshot(bodyA);
-        pawnDrawArgs.useCached = true;
+        pawnDrawArgs.useCached = true; // Note: this causes large quality drop in rendering, see if there is a way to get the updated body args without this!
         pawnDrawArgs.bodyPos += bodySnapshot.LocalPosition * Core.Settings.FightingBodyMotionScale;
         pawnDrawArgs.bodyAngle += bodySnapshot.LocalRotation.y * Core.Settings.FightingBodyMotionScale;
     }
